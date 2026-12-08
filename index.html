@@ -369,3 +369,1399 @@
 
     .prompt-header {
       display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    .prompt-label {
+      font-family: var(--font-mono);
+      font-size: 0.68rem;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: var(--ink-muted);
+    }
+
+    .btn-copy {
+      background: var(--bg-surface);
+      border: 1px solid var(--border-hairline);
+      border-radius: 4px;
+      padding: 2px 8px;
+      font-family: var(--font-sans);
+      font-size: 0.72rem;
+      font-weight: 600;
+      color: var(--ink-secondary);
+      cursor: pointer;
+    }
+
+    .btn-copy:hover {
+      background-color: var(--bg-stone);
+      color: var(--ink-primary);
+    }
+
+    .prompt-text {
+      font-family: var(--font-serif);
+      font-style: italic;
+      font-size: 0.88rem;
+      color: var(--ink-primary);
+      line-height: 1.45;
+    }
+
+    .card-footer {
+      padding-top: 4px;
+    }
+
+    .btn-primary {
+      width: 100%;
+      display: inline-flex;
+      justify-content: center;
+      align-items: center;
+      gap: 6px;
+      background-color: var(--accent-teal);
+      color: #FFFFFF;
+      border: 1px solid var(--accent-teal);
+      border-radius: var(--radius-md);
+      padding: 9px 14px;
+      font-family: var(--font-sans);
+      font-size: 0.85rem;
+      font-weight: 600;
+      text-decoration: none;
+      cursor: pointer;
+      transition: background-color var(--transition-tactile), border-color var(--transition-tactile);
+    }
+
+    .btn-primary:hover {
+      background-color: var(--accent-teal-hover);
+      border-color: var(--accent-teal-hover);
+    }
+
+    .btn-primary.pending-link {
+      background-color: var(--ochre-tint);
+      color: var(--ochre-ink);
+      border-color: #E5D4B7;
+      cursor: pointer;
+    }
+
+    .btn-primary.pending-link:hover {
+      background-color: #F4E9D6;
+    }
+
+    .empty-state {
+      grid-column: 1 / -1;
+      background-color: var(--bg-surface);
+      border: 1px solid var(--border-hairline);
+      border-radius: var(--radius-lg);
+      padding: 36px 24px;
+      text-align: center;
+      color: var(--ink-secondary);
+    }
+
+    .empty-state h3 {
+      font-family: var(--font-serif);
+      font-size: 1.2rem;
+      color: var(--ink-primary);
+      margin-bottom: 6px;
+    }
+
+    .footer-note {
+      margin-top: 28px;
+      padding-top: 16px;
+      border-top: 1px solid var(--border-hairline);
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 12px;
+      font-size: 0.8rem;
+      color: var(--ink-muted);
+    }
+
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      background-color: rgba(28, 30, 33, 0.45);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 20px;
+      z-index: 1000;
+    }
+
+    .modal-backdrop.is-open {
+      display: flex;
+    }
+
+    .modal-dialog {
+      background-color: var(--bg-parchment);
+      border: 1px solid var(--border-hairline);
+      border-radius: var(--radius-lg);
+      width: 100%;
+      max-width: 820px;
+      max-height: 88vh;
+      display: flex;
+      flex-direction: column;
+      overflow: hidden;
+    }
+
+    .modal-dialog.passcode-dialog {
+      max-width: 420px;
+    }
+
+    .modal-header {
+      background-color: var(--bg-surface);
+      padding: 18px 24px;
+      border-bottom: 1px solid var(--border-hairline);
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .modal-title {
+      font-family: var(--font-serif);
+      font-size: 1.3rem;
+      font-weight: 600;
+      color: var(--ink-primary);
+    }
+
+    .btn-close {
+      background: transparent;
+      border: 1px solid var(--border-hairline);
+      border-radius: var(--radius-sm);
+      width: 30px;
+      height: 30px;
+      font-size: 1.1rem;
+      line-height: 1;
+      color: var(--ink-secondary);
+      cursor: pointer;
+    }
+
+    .btn-close:hover {
+      background-color: var(--bg-stone);
+      color: var(--ink-primary);
+    }
+
+    .modal-body {
+      padding: 20px 24px;
+      overflow-y: auto;
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+    }
+
+    .modal-guidance {
+      font-size: 0.85rem;
+      color: var(--ink-secondary);
+      background-color: var(--bg-stone);
+      border: 1px solid var(--border-hairline);
+      border-radius: var(--radius-md);
+      padding: 12px 14px;
+    }
+
+    .modal-guidance strong {
+      color: var(--ink-primary);
+    }
+
+    .drawer-tabs {
+      display: flex;
+      gap: 8px;
+      border-bottom: 1px solid var(--border-hairline);
+      padding-bottom: 12px;
+    }
+
+    .drawer-tab {
+      background-color: var(--bg-surface);
+      color: var(--ink-secondary);
+      border: 1px solid var(--border-hairline);
+      border-radius: var(--radius-pill);
+      padding: 6px 14px;
+      font-family: var(--font-sans);
+      font-size: 0.82rem;
+      font-weight: 600;
+      cursor: pointer;
+    }
+
+    .drawer-tab.active {
+      background-color: var(--accent-teal);
+      border-color: var(--accent-teal);
+      color: #FFFFFF;
+    }
+
+    .drawer-panel {
+      display: none;
+      flex-direction: column;
+      gap: 12px;
+    }
+
+    .drawer-panel.active {
+      display: flex;
+    }
+
+    .passcode-row {
+      display: flex;
+      gap: 10px;
+    }
+
+    .passcode-error {
+      display: none;
+      font-size: 0.82rem;
+      color: var(--terracotta-ink);
+      background-color: var(--terracotta-tint);
+      border: 1px solid #E5C5C0;
+      border-radius: var(--radius-sm);
+      padding: 8px 12px;
+      margin-top: 10px;
+    }
+
+    .passcode-error.visible {
+      display: block;
+    }
+
+    .config-list {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .config-item {
+      background-color: var(--bg-surface);
+      border: 1px solid var(--border-hairline);
+      border-radius: var(--radius-md);
+      padding: 10px 14px;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .config-item.is-hidden-skill {
+      background-color: var(--bg-stone);
+      opacity: 0.88;
+    }
+
+    .config-row {
+      display: grid;
+      grid-template-columns: 215px 1fr auto auto;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .config-skill-name {
+      font-size: 0.86rem;
+      font-weight: 600;
+      color: var(--ink-primary);
+    }
+
+    .config-skill-trigger {
+      font-family: var(--font-mono);
+      font-size: 0.74rem;
+      color: var(--accent-teal);
+      margin-top: 2px;
+    }
+
+    .config-input,
+    .form-input,
+    .form-select,
+    .form-textarea {
+      width: 100%;
+      background-color: var(--bg-parchment);
+      color: var(--ink-primary);
+      border: 1px solid var(--border-hairline);
+      border-radius: var(--radius-sm);
+      padding: 7px 10px;
+      font-family: var(--font-mono);
+      font-size: 0.8rem;
+    }
+
+    .form-input.sans,
+    .form-select,
+    .form-textarea {
+      font-family: var(--font-sans);
+      font-size: 0.85rem;
+    }
+
+    .form-textarea {
+      resize: vertical;
+      min-height: 64px;
+      line-height: 1.45;
+    }
+
+    .btn-edit-details {
+      font-family: var(--font-sans);
+      font-size: 0.76rem;
+      font-weight: 600;
+      padding: 6px 10px;
+      border-radius: var(--radius-sm);
+      border: 1px solid var(--border-hairline);
+      background-color: var(--bg-parchment);
+      color: var(--ink-secondary);
+      cursor: pointer;
+      white-space: nowrap;
+    }
+
+    .btn-edit-details:hover,
+    .btn-edit-details.is-active {
+      background-color: var(--accent-teal-tint);
+      border-color: #D2E2E0;
+      color: var(--accent-teal);
+    }
+
+    .vis-toggle {
+      font-family: var(--font-mono);
+      font-size: 0.75rem;
+      font-weight: 500;
+      padding: 6px 10px;
+      border-radius: var(--radius-sm);
+      border: 1px solid #D3E3D9;
+      background-color: var(--sage-tint);
+      color: var(--sage-ink);
+      cursor: pointer;
+      white-space: nowrap;
+    }
+
+    .vis-toggle.is-hidden {
+      background-color: var(--bg-parchment);
+      color: var(--ink-muted);
+      border-color: var(--border-hairline);
+    }
+
+    .config-details-drawer {
+      border-top: 1px solid var(--border-hairline);
+      padding-top: 12px;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .details-footer-bar {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 10px;
+      padding-top: 4px;
+    }
+
+    .btn-danger-ghost {
+      border: 1px solid #E5C5C0;
+      background-color: var(--terracotta-tint);
+      color: var(--terracotta-ink);
+      border-radius: var(--radius-sm);
+      padding: 5px 10px;
+      font-family: var(--font-sans);
+      font-size: 0.76rem;
+      font-weight: 600;
+      cursor: pointer;
+    }
+
+    .btn-danger-ghost:hover {
+      background-color: #F5E2DF;
+    }
+
+    .add-skill-card {
+      background-color: var(--bg-surface);
+      border: 1px solid var(--border-hairline);
+      border-radius: var(--radius-md);
+      padding: 16px;
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+
+    .form-grid-2 {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 12px;
+    }
+
+    .form-field {
+      display: flex;
+      flex-direction: column;
+      gap: 5px;
+    }
+
+    .form-label {
+      font-size: 0.75rem;
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      color: var(--ink-secondary);
+    }
+
+    .checkbox-row {
+      display: flex;
+      align-items: center;
+      gap: 18px;
+      flex-wrap: wrap;
+      font-size: 0.84rem;
+      color: var(--ink-primary);
+    }
+
+    .checkbox-row label {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      cursor: pointer;
+    }
+
+    .export-box {
+      display: none;
+      flex-direction: column;
+      gap: 6px;
+      background-color: var(--bg-surface);
+      border: 1px solid var(--border-hairline);
+      border-radius: var(--radius-md);
+      padding: 12px 14px;
+    }
+
+    .export-box.visible {
+      display: flex;
+    }
+
+    .export-box-label {
+      font-size: 0.78rem;
+      font-weight: 600;
+      color: var(--accent-teal);
+    }
+
+    .export-textarea {
+      width: 100%;
+      height: 88px;
+      font-family: var(--font-mono);
+      font-size: 0.74rem;
+      background-color: var(--bg-parchment);
+      color: var(--ink-primary);
+      border: 1px solid var(--border-hairline);
+      border-radius: var(--radius-sm);
+      padding: 8px;
+      resize: none;
+    }
+
+    .modal-footer {
+      background-color: var(--bg-surface);
+      padding: 14px 24px;
+      border-top: 1px solid var(--border-hairline);
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+
+    .status-msg {
+      font-size: 0.82rem;
+      font-weight: 500;
+      color: var(--sage-ink);
+    }
+
+    .btn-inline {
+      width: auto;
+      padding: 8px 16px;
+    }
+
+    @media (max-width: 960px) {
+      .skills-grid {
+        grid-template-columns: repeat(2, 1fr);
+      }
+      .guidance-strip {
+        grid-template-columns: 1fr;
+        gap: 10px;
+      }
+    }
+
+    @media (max-width: 680px) {
+      .skills-grid {
+        grid-template-columns: 1fr;
+      }
+      .config-row,
+      .form-grid-2 {
+        grid-template-columns: 1fr;
+      }
+      h1 {
+        font-size: 1.75rem;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <header class="header">
+      <div class="header-copy">
+        <span class="eyebrow">Staff AI Directory</span>
+        <h1>Gemini Skills Library</h1>
+        <p class="subtitle">
+          Curated, reusable workflows built for primary planning, UDL scaffolding, and school operations. Add a skill once, then type <code>@skill-name</code> in any Gemini chat.
+        </p>
+      </div>
+      <div class="header-actions">
+        <span class="count-badge" id="skillCountBadge">6 Skills</span>
+        <button type="button" class="btn-secondary" id="openConfigBtn">
+          Configure Links
+        </button>
+      </div>
+    </header>
+
+    <section class="guidance-strip" aria-label="How to use shared skills">
+      <div class="guidance-step">
+        <span class="step-num">01</span>
+        <div><strong>Save once:</strong> Click <em>Add Skill to Gemini</em> on any card, then select <em>Open &gt; Add skill</em>.</div>
+      </div>
+      <div class="guidance-step">
+        <span class="step-num">02</span>
+        <div><strong>Trigger in chat:</strong> Type <code>@</code> plus the skill handle in Gemini to load its instructions.</div>
+      </div>
+      <div class="guidance-step">
+        <span class="step-num">03</span>
+        <div><strong>Teacher judgment:</strong> Review all drafts against your class context and PYP learning goals.</div>
+      </div>
+    </section>
+
+    <section class="controls-bar" aria-label="Filter skills">
+      <div class="filter-group" id="filterGroup">
+        <button type="button" class="filter-pill active" data-filter="all">All Skills</button>
+        <button type="button" class="filter-pill" data-filter="featured">Featured This Term</button>
+        <button type="button" class="filter-pill" data-filter="Teaching &amp; Planning">Teaching &amp; Planning</button>
+        <button type="button" class="filter-pill" data-filter="Research &amp; PD">Research &amp; PD</button>
+        <button type="button" class="filter-pill" data-filter="Safeguarding &amp; Ops">Safeguarding &amp; Ops</button>
+      </div>
+      <div class="search-box">
+        <input type="search" id="searchInput" class="search-input" placeholder="Search skills, @triggers, or tasks..." aria-label="Search skills">
+      </div>
+    </section>
+
+    <main class="skills-grid" id="skillsGrid"></main>
+
+    <footer class="footer-note">
+      <span>Digital Learning · Internal Staff Resource</span>
+      <span>Human-in-the-Loop: Always verify student data privacy &amp; safeguarding before classroom use.</span>
+    </footer>
+  </div>
+
+  <!-- Passcode Gate Modal -->
+  <div class="modal-backdrop" id="passcodeModal" role="dialog" aria-modal="true" aria-labelledby="passcodeTitle">
+    <div class="modal-dialog passcode-dialog">
+      <div class="modal-header">
+        <h2 class="modal-title" id="passcodeTitle">Unlock Library Manager</h2>
+        <button type="button" class="btn-close" data-close-modal="passcodeModal" aria-label="Close passcode dialog">×</button>
+      </div>
+      <div class="modal-body">
+        <p class="modal-guidance">
+          Enter the coordinator passcode to edit skill details, share URLs, categories, or visibility.
+        </p>
+        <form id="passcodeForm">
+          <div class="passcode-row">
+            <input type="password" id="passcodeInput" class="config-input" placeholder="Enter passcode..." autocomplete="off" aria-label="Coordinator passcode">
+            <button type="submit" class="btn-primary btn-inline">Unlock</button>
+          </div>
+          <div class="passcode-error" id="passcodeError">
+            Incorrect passcode. Please try again.
+          </div>
+        </form>
+      </div>
+    </div>
+  </div>
+
+  <!-- Configure Links & Visibility Modal -->
+  <div class="modal-backdrop" id="configModal" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+    <div class="modal-dialog">
+      <div class="modal-header">
+        <h2 class="modal-title" id="modalTitle">Manage Library Links &amp; Details</h2>
+        <button type="button" class="btn-close" data-close-modal="configModal" aria-label="Close configuration modal">×</button>
+      </div>
+      <div class="modal-body">
+        <div class="drawer-tabs" role="tablist">
+          <button type="button" class="drawer-tab active" data-tab="manage">Manage Skills</button>
+          <button type="button" class="drawer-tab" data-tab="add">+ Add New Skill</button>
+        </div>
+
+        <div class="drawer-panel active" id="panel-manage">
+          <div class="modal-guidance">
+            <strong>Workflow:</strong> Paste Gemini share URLs, click <strong>Edit Details</strong> on any row to change its title, category, description, prompt, or featured status, then click <strong>Copy Updated HTML for Google Sites</strong> and replace the embed block on your site.
+          </div>
+          <div class="config-list" id="configList"></div>
+        </div>
+
+        <div class="drawer-panel" id="panel-add">
+          <div class="add-skill-card">
+            <div class="form-grid-2">
+              <div class="form-field">
+                <label class="form-label" for="newTitle">Skill Title *</label>
+                <input type="text" id="newTitle" class="form-input sans" placeholder="e.g. Report Comment Helper">
+              </div>
+              <div class="form-field">
+                <label class="form-label" for="newTrigger">@Trigger Handle *</label>
+                <input type="text" id="newTrigger" class="form-input" placeholder="e.g. @report-helper">
+              </div>
+            </div>
+            <div class="form-grid-2">
+              <div class="form-field">
+                <label class="form-label" for="newCategory">Category</label>
+                <select id="newCategory" class="form-select">
+                  <option value="Teaching &amp; Planning">Teaching &amp; Planning</option>
+                  <option value="Research &amp; PD">Research &amp; PD</option>
+                  <option value="Safeguarding &amp; Ops">Safeguarding &amp; Ops</option>
+                </select>
+              </div>
+              <div class="form-field">
+                <label class="form-label" for="newUrl">Gemini Share URL (Optional)</label>
+                <input type="url" id="newUrl" class="form-input" placeholder="https://gemini.google.com/...">
+              </div>
+            </div>
+            <div class="form-field">
+              <label class="form-label" for="newDescription">What It Solves *</label>
+              <textarea id="newDescription" class="form-textarea" placeholder="Brief, concrete summary of what this skill does for teachers..."></textarea>
+            </div>
+            <div class="form-field">
+              <label class="form-label" for="newPrompt">Example Prompt *</label>
+              <textarea id="newPrompt" class="form-textarea" placeholder="e.g. Draft PYP learner profile comments using @report-helper..."></textarea>
+            </div>
+            <div class="checkbox-row">
+              <label><input type="checkbox" id="newFeatured"> Pin under Featured This Term</label>
+              <label><input type="checkbox" id="newVisible" checked=""> Visible to staff on dashboard</label>
+            </div>
+            <div>
+              <button type="button" class="btn-primary btn-inline" id="addNewSkillBtn">Add Skill to List</button>
+            </div>
+          </div>
+        </div>
+
+        <div class="export-box" id="exportBox">
+          <div class="export-box-label" id="exportBoxLabel">Copied to clipboard (or copy directly from below):</div>
+          <textarea id="exportTextarea" class="export-textarea" readonly=""></textarea>
+        </div>
+      </div>
+      <div class="modal-footer">
+        <span class="status-msg" id="exportStatus" style="color: var(--sage-ink);"></span>
+        <div class="header-actions">
+          <button type="button" class="btn-secondary" data-close-modal="configModal">Done</button>
+          <button type="button" class="btn-primary btn-inline" id="exportHtmlBtn">Copy Updated HTML for Google Sites</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script id="skills-app-script">
+    var ADMIN_PASSCODE = "staff2026";
+    var CATEGORIES = [
+      "Teaching & Planning",
+      "Research & PD",
+      "Safeguarding & Ops"
+    ];
+
+    /* SKILLS_DATA_START */
+    var SKILLS_DATA = [
+  {
+    "id": "udl-learning-designer",
+    "title": "UDL Learning Designer",
+    "trigger": "@udl-learning-designer",
+    "category": "Teaching & Planning",
+    "featured": true,
+    "visible": true,
+    "description": "Audits and adapts PYP Units of Inquiry, lessons, worksheets, and assessments using CAST UDL 3.0 to remove learning barriers and build student agency.",
+    "prompt": "Audit this Year 4 inquiry task using @udl-learning-designer and suggest low-floor, high-ceiling scaffolds for EAL learners.",
+    "url": "https://gemini.google.com/customize/skills/d/13xazbQNUZfzBMqYGOlG494sQ3jZzS3CT?usp=sharing"
+  },
+  {
+    "id": "first-then-finally",
+    "title": "First-Then-Finally Visuals",
+    "trigger": "@first-then-finally",
+    "category": "Teaching & Planning",
+    "featured": true,
+    "visible": true,
+    "description": "Converts a photo of a handwritten whiteboard, notebook, or checklist into an editable Google Slides deck with workflow overviews and visual step icons.",
+    "prompt": "Turn this uploaded whiteboard checklist into student visual instruction slides using @first-then-finally.",
+    "url": "https://gemini.google.com/customize/skills/d/1ASkUQ1jW5DEWmMsR45q7gLTIwAbDL0nw?usp=sharing"
+  },
+  {
+    "id": "youtube-to-slide",
+    "title": "YouTube to Slides",
+    "trigger": "@youtube-to-slide",
+    "category": "Teaching & Planning",
+    "featured": false,
+    "visible": true,
+    "description": "Generates Google Apps Script to batch-embed YouTube videos into Google Slides (one per slide), with options to split into individual decks with QR codes.",
+    "prompt": "Use @youtube-to-slide to create a script that embeds these 5 inquiry videos into separate QR-linked slide decks.",
+    "url": "https://gemini.google.com/customize/skills/d/12CBrCFZMwhCYU2rihz3CbStDcrnimbxD?usp=sharing"
+  },
+  {
+    "id": "nudge-nuggets",
+    "title": "Nudge Nuggets",
+    "trigger": "@nudge-nuggets",
+    "category": "Research & PD",
+    "featured": false,
+    "visible": false,
+    "description": "Turns an educational concept or paper into a one-page, print-ready PDF staff handout with a conceptual diagram and a Try Tomorrow classroom habit.",
+    "prompt": "Create a one-page @nudge-nuggets handout on cognitive load and dual coding for Year 2 teachers.",
+    "url": ""
+  },
+  {
+    "id": "research-translator",
+    "title": "Research Translator",
+    "trigger": "@research-translator",
+    "category": "Research & PD",
+    "featured": false,
+    "visible": false,
+    "description": "Translates dense academic papers or policy documents into a clear, practical guide tailored for primary educators.",
+    "prompt": "Summarize this uploaded PDF for our Year Team meeting using @research-translator.",
+    "url": "https://gemini.google.com/customize/skills/d/1S8RCfuSHakIi6iRkpBoDIHMqI3hhTB3z?usp=sharing"
+  },
+  {
+    "id": "slide-deck-designer",
+    "title": "Slide Deck Designer",
+    "trigger": "@slide-deck-designer",
+    "category": "Research & PD",
+    "featured": false,
+    "visible": true,
+    "description": "Drafts structured, engaging presentation slides from a workshop outline, PD session plan, or unit overview.",
+    "prompt": "Build a 15-minute staff PD slide outline from these notes using @slide-deck-designer.",
+    "url": "https://gemini.google.com/customize/skills/d/1V7rc8GW7o-yWAmvaaNhSb3Rcb6RQ2PWb?usp=sharing"
+  },
+  {
+    "id": "app",
+    "title": "App Safeguarding Vetting",
+    "trigger": "@app",
+    "category": "Safeguarding & Ops",
+    "featured": true,
+    "visible": false,
+    "description": "Evaluates student-facing apps against a 5-part child safety, privacy (PDPO), and safeguarding framework, giving a primary Pass/Fail verdict.",
+    "prompt": "Run @app on [App Name + URL] to check if it is safe for Year 3 students.",
+    "url": ""
+  },
+  {
+    "id": "video-to-guide",
+    "title": "Video to How-To Guide",
+    "trigger": "@video-to-guide",
+    "category": "Safeguarding & Ops",
+    "featured": false,
+    "visible": true,
+    "description": "Converts a screen recording or tutorial video link into a step-by-step SOP or staff how-to guide with timestamps and screenshot markers.",
+    "prompt": "Turn this Toddle walkthrough video into a step-by-step staff guide using @video-to-guide.",
+    "url": "https://gemini.google.com/customize/skills/d/1e2_OpaYxL7rUZpxaD4_LnlrOP7y2Rsd_?usp=sharing"
+  },
+  {
+    "id": "timetable-scheduler",
+    "title": "Timetable Scheduler",
+    "trigger": "@timetable-scheduler",
+    "category": "Safeguarding & Ops",
+    "featured": false,
+    "visible": false,
+    "description": "Schedules recurring Exploration and Planning blocks onto Google Calendar using the staff contact list.",
+    "prompt": "Schedule my Term 2 Exploration blocks with Year 5 teachers using @timetable-scheduler.",
+    "url": ""
+  },
+  {
+    "id": "early-years-first-then-finally",
+    "title": "Early Years First Then Finally",
+    "trigger": "@early-years-first-then-finally",
+    "category": "Teaching & Planning",
+    "featured": false,
+    "visible": true,
+    "description": "Create child-friendly, illustrated Early Years visual instruction posters for step-by-step classroom workflows (First, Next/Then, Finally sequences or digital app routines). Generates flat, front-facing 3:4 pastel step-card posters with rainbow bubble-outline titles, numbered colored circles, bold rounded labels, and authentic UI or classroom icons. Use whenever the user asks to create Early Years visual instructions, lock in this poster style, turn a checklist or app workflow into kid-friendly step cards, or invokes early-years-first-then-finally.",
+    "prompt": "add a photo of a checklist and call the skills.",
+    "url": "https://gemini.google.com/customize/skills/d/1igQa8SJTB9nGo3muUBWXVBHak7tki74X?usp=sharing"
+  }
+];
+    /* SKILLS_DATA_END */
+
+    var isUnlocked = false;
+    var activeFilter = "all";
+    var searchQuery = "";
+    var expandedEditIndex = -1;
+
+    function escapeHtml(str) {
+      return String(str || "")
+        .replace(/&/g, "&amp;")
+        .replace(/</g, "&lt;")
+        .replace(/>/g, "&gt;")
+        .replace(/"/g, "&quot;")
+        .replace(/'/g, "&#39;");
+    }
+
+    function fallbackExecCopy(text) {
+      var ta = document.createElement("textarea");
+      ta.value = text;
+      ta.style.position = "fixed";
+      ta.style.left = "-9999px";
+      document.body.appendChild(ta);
+      ta.select();
+      try {
+        document.execCommand("copy");
+      } catch (e) {}
+      document.body.removeChild(ta);
+    }
+
+    function copyTextSafe(text, buttonEl, defaultLabel) {
+      var done = function() {
+        if (!buttonEl) return;
+        buttonEl.textContent = "Copied";
+        setTimeout(function() {
+          buttonEl.textContent = defaultLabel;
+        }, 1600);
+      };
+
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText(text).then(done).catch(function() {
+          fallbackExecCopy(text);
+          done();
+        });
+      } else {
+        fallbackExecCopy(text);
+        done();
+      }
+    }
+
+    function renderGrid() {
+      var grid = document.getElementById("skillsGrid");
+      var badge = document.getElementById("skillCountBadge");
+      if (!grid) return;
+
+      var visibleSkills = SKILLS_DATA.filter(function(s) {
+        return s.visible !== false;
+      });
+
+      var filtered = visibleSkills.filter(function(skill) {
+        var matchesCategory =
+          activeFilter === "all" ||
+          (activeFilter === "featured" && skill.featured) ||
+          skill.category === activeFilter;
+
+        var q = searchQuery.trim().toLowerCase();
+        var matchesSearch =
+          !q ||
+          skill.title.toLowerCase().indexOf(q) !== -1 ||
+          skill.trigger.toLowerCase().indexOf(q) !== -1 ||
+          skill.description.toLowerCase().indexOf(q) !== -1 ||
+          skill.prompt.toLowerCase().indexOf(q) !== -1;
+
+        return matchesCategory && matchesSearch;
+      });
+
+      if (badge) {
+        badge.textContent = filtered.length === visibleSkills.length
+          ? visibleSkills.length + " Skills"
+          : filtered.length + " of " + visibleSkills.length + " Skills";
+      }
+
+      if (filtered.length === 0) {
+        grid.innerHTML =
+          '<div class="empty-state">' +
+            '<h3>No matching skills found</h3>' +
+            '<p>Try clearing your search term or switching back to <strong>All Skills</strong>.</p>' +
+          '</div>';
+        return;
+      }
+
+      var html = "";
+      for (var i = 0; i < filtered.length; i++) {
+        var skill = filtered[i];
+        var hasUrl = skill.url && skill.url.trim() !== "";
+        var actionHtml = hasUrl
+          ? '<a href="' + escapeHtml(skill.url.trim()) + '" target="_blank" rel="noopener noreferrer" class="btn-primary">Add Skill to Gemini &rarr;</a>'
+          : '<button type="button" class="btn-primary pending-link" data-open-config="1">Share Link Pending &middot; Configure</button>';
+
+        html +=
+          '<article class="skill-card">' +
+            '<div class="card-top">' +
+              '<div class="card-meta">' +
+                '<span class="category-label">' + escapeHtml(skill.category) + '</span>' +
+                (skill.featured ? '<span class="featured-tag">Featured</span>' : '') +
+              '</div>' +
+              '<div class="card-title-row">' +
+                '<h2 class="card-title">' + escapeHtml(skill.title) + '</h2>' +
+                '<div class="trigger-row">' +
+                  '<code class="trigger-code">' + escapeHtml(skill.trigger) + '</code>' +
+                  '<button type="button" class="btn-copy-trigger" data-copy-trigger="' + escapeHtml(skill.trigger) + '">Copy @</button>' +
+                '</div>' +
+              '</div>' +
+              '<p class="card-desc">' + escapeHtml(skill.description) + '</p>' +
+              '<div class="prompt-box">' +
+                '<div class="prompt-header">' +
+                  '<span class="prompt-label">Try asking</span>' +
+                  '<button type="button" class="btn-copy" data-copy-prompt="' + escapeHtml(skill.prompt) + '">Copy</button>' +
+                '</div>' +
+                '<p class="prompt-text">&ldquo;' + escapeHtml(skill.prompt) + '&rdquo;</p>' +
+              '</div>' +
+            '</div>' +
+            '<div class="card-footer">' +
+              actionHtml +
+            '</div>' +
+          '</article>';
+      }
+
+      grid.innerHTML = html;
+    }
+
+    function openModal(id) {
+      var el = document.getElementById(id);
+      if (el) el.classList.add("is-open");
+    }
+
+    function closeModal(id) {
+      var el = document.getElementById(id);
+      if (el) el.classList.remove("is-open");
+    }
+
+    function openConfigGate() {
+      if (isUnlocked) {
+        openConfigModal();
+        return;
+      }
+      var input = document.getElementById("passcodeInput");
+      var error = document.getElementById("passcodeError");
+      if (input) input.value = "";
+      if (error) error.classList.remove("visible");
+      openModal("passcodeModal");
+      setTimeout(function() {
+        if (input) input.focus();
+      }, 40);
+    }
+
+    function switchDrawerTab(tabName) {
+      var tabs = document.querySelectorAll(".drawer-tab");
+      for (var i = 0; i < tabs.length; i++) {
+        tabs[i].classList.toggle("active", tabs[i].getAttribute("data-tab") === tabName);
+      }
+      var panels = document.querySelectorAll(".drawer-panel");
+      for (var j = 0; j < panels.length; j++) {
+        panels[j].classList.toggle("active", panels[j].id === "panel-" + tabName);
+      }
+    }
+
+    function openConfigModal() {
+      var status = document.getElementById("exportStatus");
+      var exportBox = document.getElementById("exportBox");
+      if (status) status.textContent = "";
+      if (exportBox) exportBox.classList.remove("visible");
+      expandedEditIndex = -1;
+      switchDrawerTab("manage");
+      renderConfigList();
+      openModal("configModal");
+    }
+
+    function buildCategoryOptionsHtml(selectedCategory) {
+      var optionsHtml = "";
+      var found = false;
+      for (var c = 0; c < CATEGORIES.length; c++) {
+        var cat = CATEGORIES[c];
+        var isSel = cat === selectedCategory;
+        if (isSel) found = true;
+        optionsHtml += '<option value="' + escapeHtml(cat) + '"' + (isSel ? ' selected' : '') + '>' + escapeHtml(cat) + '</option>';
+      }
+      if (!found && selectedCategory) {
+        optionsHtml += '<option value="' + escapeHtml(selectedCategory) + '" selected>' + escapeHtml(selectedCategory) + '</option>';
+      }
+      return optionsHtml;
+    }
+
+    function renderConfigList() {
+      var list = document.getElementById("configList");
+      if (!list) return;
+
+      var html = "";
+      for (var i = 0; i < SKILLS_DATA.length; i++) {
+        var skill = SKILLS_DATA[i];
+        var isVisible = skill.visible !== false;
+        var isExpanded = expandedEditIndex === i;
+
+        html +=
+          '<div class="config-item ' + (isVisible ? "" : "is-hidden-skill") + '" data-config-item="' + i + '">' +
+            '<div class="config-row">' +
+              '<div>' +
+                '<div class="config-skill-name" data-summary-title="' + i + '">' + escapeHtml(skill.title) + '</div>' +
+                '<div class="config-skill-trigger" data-summary-meta="' + i + '">' + escapeHtml(skill.trigger) + ' &middot; ' + escapeHtml(skill.category) + '</div>' +
+              '</div>' +
+              '<input type="url" class="config-input" data-edit-field="url" data-skill-index="' + i + '" value="' + escapeHtml(skill.url || "") + '" placeholder="https://gemini.google.com/..." aria-label="Share URL for ' + escapeHtml(skill.title) + '" />' +
+              '<button type="button" class="btn-edit-details ' + (isExpanded ? "is-active" : "") + '" data-expand-edit="' + i + '">' +
+                (isExpanded ? "Close Details" : "Edit Details") +
+              '</button>' +
+              '<button type="button" class="vis-toggle ' + (isVisible ? "" : "is-hidden") + '" data-toggle-index="' + i + '">' +
+                (isVisible ? "Visible" : "Hidden") +
+              '</button>' +
+            '</div>';
+
+        if (isExpanded) {
+          html +=
+            '<div class="config-details-drawer">' +
+              '<div class="form-grid-2">' +
+                '<div class="form-field">' +
+                  '<label class="form-label">Skill Title</label>' +
+                  '<input type="text" class="form-input sans" data-edit-field="title" data-skill-index="' + i + '" value="' + escapeHtml(skill.title) + '" />' +
+                '</div>' +
+                '<div class="form-field">' +
+                  '<label class="form-label">@Trigger Handle</label>' +
+                  '<input type="text" class="form-input" data-edit-field="trigger" data-skill-index="' + i + '" value="' + escapeHtml(skill.trigger) + '" />' +
+                '</div>' +
+              '</div>' +
+              '<div class="form-grid-2">' +
+                '<div class="form-field">' +
+                  '<label class="form-label">Category</label>' +
+                  '<select class="form-select" data-edit-field="category" data-skill-index="' + i + '">' +
+                    buildCategoryOptionsHtml(skill.category) +
+                  '</select>' +
+                '</div>' +
+                '<div class="form-field">' +
+                  '<label class="form-label">Highlights</label>' +
+                  '<div class="checkbox-row" style="padding-top: 6px;">' +
+                    '<label><input type="checkbox" data-edit-field="featured" data-skill-index="' + i + '"' + (skill.featured ? ' checked' : '') + '> Featured This Term</label>' +
+                  '</div>' +
+                '</div>' +
+              '</div>' +
+              '<div class="form-field">' +
+                '<label class="form-label">What It Solves</label>' +
+                '<textarea class="form-textarea" data-edit-field="description" data-skill-index="' + i + '">' + escapeHtml(skill.description) + '</textarea>' +
+              '</div>' +
+              '<div class="form-field">' +
+                '<label class="form-label">Example Prompt</label>' +
+                '<textarea class="form-textarea" data-edit-field="prompt" data-skill-index="' + i + '">' + escapeHtml(skill.prompt) + '</textarea>' +
+              '</div>' +
+              '<div class="details-footer-bar">' +
+                '<button type="button" class="btn-danger-ghost" data-delete-skill="' + i + '">Delete Skill</button>' +
+                '<button type="button" class="btn-secondary" data-expand-edit="' + i + '">Done Editing</button>' +
+              '</div>' +
+            '</div>';
+        }
+
+        html += '</div>';
+      }
+      list.innerHTML = html;
+    }
+
+    function addNewSkill() {
+      var titleEl = document.getElementById("newTitle");
+      var triggerEl = document.getElementById("newTrigger");
+      var catEl = document.getElementById("newCategory");
+      var urlEl = document.getElementById("newUrl");
+      var descEl = document.getElementById("newDescription");
+      var promptEl = document.getElementById("newPrompt");
+      var featEl = document.getElementById("newFeatured");
+      var visEl = document.getElementById("newVisible");
+      var statusEl = document.getElementById("exportStatus");
+
+      var title = titleEl.value.trim();
+      var trigger = triggerEl.value.trim();
+      var description = descEl.value.trim();
+      var prompt = promptEl.value.trim();
+
+      if (!title || !trigger || !description || !prompt) {
+        if (statusEl) {
+          statusEl.style.color = "var(--terracotta-ink)";
+          statusEl.textContent = "Please complete Title, @Trigger, Description, and Example Prompt.";
+        }
+        return;
+      }
+
+      if (trigger.charAt(0) !== "@") {
+        trigger = "@" + trigger;
+      }
+
+      var slug = trigger
+        .replace(/^@/, "")
+        .toLowerCase()
+        .replace(/[^a-z0-9-]+/g, "-")
+        .replace(/^-|-$/g, "") || "skill-" + Date.now();
+
+      SKILLS_DATA.push({
+        id: slug,
+        title: title,
+        trigger: trigger,
+        category: catEl.value,
+        featured: featEl.checked,
+        visible: visEl.checked,
+        description: description,
+        prompt: prompt,
+        url: urlEl.value.trim()
+      });
+
+      titleEl.value = "";
+      triggerEl.value = "";
+      urlEl.value = "";
+      descEl.value = "";
+      promptEl.value = "";
+      featEl.checked = false;
+      visEl.checked = true;
+
+      renderGrid();
+      renderConfigList();
+      switchDrawerTab("manage");
+
+      if (statusEl) {
+        statusEl.style.color = "var(--sage-ink)";
+        statusEl.textContent = "Added \"" + title + "\". Click Copy Updated HTML to export.";
+      }
+    }
+
+    function buildCleanExportHtml() {
+      var parser = new DOMParser();
+      var doc = parser.parseFromString("<!DOCTYPE html>\n" + document.documentElement.outerHTML, "text/html");
+
+      var modals = doc.querySelectorAll(".modal-backdrop");
+      for (var i = 0; i < modals.length; i++) {
+        modals[i].classList.remove("is-open");
+      }
+
+      var grid = doc.getElementById("skillsGrid");
+      if (grid) grid.innerHTML = "";
+
+      var cfgList = doc.getElementById("configList");
+      if (cfgList) cfgList.innerHTML = "";
+
+      var expBox = doc.getElementById("exportBox");
+      if (expBox) expBox.classList.remove("visible");
+
+      var expTa = doc.getElementById("exportTextarea");
+      if (expTa) expTa.value = "";
+
+      var statusEl = doc.getElementById("exportStatus");
+      if (statusEl) statusEl.textContent = "";
+
+      var scriptEl = doc.getElementById("skills-app-script");
+      if (scriptEl) {
+        var closingTagRegex = new RegExp("<\\/script>", "gi");
+        var serialized = JSON.stringify(SKILLS_DATA, null, 2).replace(closingTagRegex, "<\\/script>");
+        var updatedScript = scriptEl.textContent.replace(
+          /\/\* SKILLS_DATA_START \*\/[\s\S]*?\/\* SKILLS_DATA_END \*\//,
+          "/* SKILLS_DATA_START */\n    var SKILLS_DATA = " + serialized + ";\n    /* SKILLS_DATA_END */"
+        );
+        scriptEl.textContent = updatedScript;
+      }
+
+      return "<!DOCTYPE html>\n" + doc.documentElement.outerHTML;
+    }
+
+    function exportUpdatedHtml() {
+      var updatedHtml = buildCleanExportHtml();
+      var status = document.getElementById("exportStatus");
+      var exportBox = document.getElementById("exportBox");
+      var exportTextarea = document.getElementById("exportTextarea");
+      var exportLabel = document.getElementById("exportBoxLabel");
+
+      if (exportTextarea) exportTextarea.value = updatedHtml;
+      if (exportBox) exportBox.classList.add("visible");
+
+      var onSuccess = function() {
+        if (status) {
+          status.style.color = "var(--sage-ink)";
+          status.textContent = "Copied! Delete old embed on Google Sites & paste fresh.";
+        }
+        if (exportLabel) {
+          exportLabel.textContent = "Copied to clipboard (or copy directly from below):";
+        }
+      };
+
+      var onFallback = function() {
+        if (status) {
+          status.style.color = "var(--ochre-ink)";
+          status.textContent = "Select all & copy from the box above.";
+        }
+        if (exportLabel) {
+          exportLabel.textContent = "Press Cmd+A then Cmd+C inside this box:";
+        }
+        if (exportTextarea) {
+          exportTextarea.focus();
+          exportTextarea.select();
+        }
+      };
+
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText(updatedHtml).then(onSuccess).catch(function() {
+          if (exportTextarea) {
+            exportTextarea.focus();
+            exportTextarea.select();
+            try {
+              var ok = document.execCommand("copy");
+              if (ok) onSuccess(); else onFallback();
+            } catch (e) {
+              onFallback();
+            }
+          } else {
+            onFallback();
+          }
+        });
+      } else {
+        onFallback();
+      }
+    }
+
+    function handleFieldEdit(target) {
+      var idxAttr = target.getAttribute("data-skill-index");
+      var field = target.getAttribute("data-edit-field");
+      if (idxAttr === null || !field) return;
+
+      var idx = Number(idxAttr);
+      var skill = SKILLS_DATA[idx];
+      if (!skill) return;
+
+      if (field === "featured") {
+        skill.featured = target.checked;
+      } else if (field === "trigger") {
+        var val = target.value.trim();
+        if (val && val.charAt(0) !== "@") {
+          val = "@" + val;
+        }
+        skill.trigger = val || target.value;
+      } else {
+        skill[field] = target.value;
+      }
+
+      var titleSummary = document.querySelector('[data-summary-title="' + idx + '"]');
+      if (titleSummary) {
+        titleSummary.textContent = skill.title;
+      }
+      var metaSummary = document.querySelector('[data-summary-meta="' + idx + '"]');
+      if (metaSummary) {
+        metaSummary.innerHTML = escapeHtml(skill.trigger) + " &middot; " + escapeHtml(skill.category);
+      }
+
+      renderGrid();
+    }
+
+    function initApp() {
+      document.addEventListener("click", function(e) {
+        if (e.target.closest("#openConfigBtn") || e.target.closest("[data-open-config]")) {
+          openConfigGate();
+          return;
+        }
+
+        var closeBtn = e.target.closest("[data-close-modal]");
+        if (closeBtn) {
+          closeModal(closeBtn.getAttribute("data-close-modal"));
+          return;
+        }
+
+        if (e.target.classList && e.target.classList.contains("modal-backdrop")) {
+          e.target.classList.remove("is-open");
+          return;
+        }
+
+        var tabBtn = e.target.closest("[data-tab]");
+        if (tabBtn) {
+          switchDrawerTab(tabBtn.getAttribute("data-tab"));
+          return;
+        }
+
+        if (e.target.closest("#addNewSkillBtn")) {
+          addNewSkill();
+          return;
+        }
+
+        if (e.target.closest("#exportHtmlBtn")) {
+          exportUpdatedHtml();
+          return;
+        }
+
+        if (e.target.id === "exportTextarea") {
+          e.target.select();
+          return;
+        }
+
+        var pill = e.target.closest(".filter-pill");
+        if (pill) {
+          var pills = document.querySelectorAll(".filter-pill");
+          for (var i = 0; i < pills.length; i++) {
+            pills[i].classList.remove("active");
+          }
+          pill.classList.add("active");
+          activeFilter = pill.getAttribute("data-filter");
+          renderGrid();
+          return;
+        }
+
+        var promptBtn = e.target.closest("[data-copy-prompt]");
+        if (promptBtn) {
+          copyTextSafe(promptBtn.getAttribute("data-copy-prompt"), promptBtn, "Copy");
+          return;
+        }
+
+        var triggerBtn = e.target.closest("[data-copy-trigger]");
+        if (triggerBtn) {
+          copyTextSafe(triggerBtn.getAttribute("data-copy-trigger"), triggerBtn, "Copy @");
+          return;
+        }
+
+        var expandBtn = e.target.closest("[data-expand-edit]");
+        if (expandBtn) {
+          var expandIdx = Number(expandBtn.getAttribute("data-expand-edit"));
+          expandedEditIndex = expandedEditIndex === expandIdx ? -1 : expandIdx;
+          renderConfigList();
+          return;
+        }
+
+        var deleteBtn = e.target.closest("[data-delete-skill]");
+        if (deleteBtn) {
+          var delIdx = Number(deleteBtn.getAttribute("data-delete-skill"));
+          var removed = SKILLS_DATA.splice(delIdx, 1)[0];
+          expandedEditIndex = -1;
+          renderGrid();
+          renderConfigList();
+          var statusEl = document.getElementById("exportStatus");
+          if (statusEl && removed) {
+            statusEl.style.color = "var(--sage-ink)";
+            statusEl.textContent = "Removed \"" + removed.title + "\". Click Copy Updated HTML to export.";
+          }
+          return;
+        }
+
+        var toggleBtn = e.target.closest("[data-toggle-index]");
+        if (toggleBtn) {
+          var idx = Number(toggleBtn.getAttribute("data-toggle-index"));
+          var current = SKILLS_DATA[idx].visible !== false;
+          SKILLS_DATA[idx].visible = !current;
+          renderGrid();
+          renderConfigList();
+        }
+      });
+
+      document.addEventListener("input", function(e) {
+        if (e.target.id === "searchInput") {
+          searchQuery = e.target.value;
+          renderGrid();
+          return;
+        }
+        if (e.target.hasAttribute("data-edit-field")) {
+          handleFieldEdit(e.target);
+        }
+      });
+
+      document.addEventListener("change", function(e) {
+        if (e.target.hasAttribute("data-edit-field")) {
+          handleFieldEdit(e.target);
+        }
+      });
+
+      document.addEventListener("submit", function(e) {
+        if (e.target.id === "passcodeForm") {
+          e.preventDefault();
+          var input = document.getElementById("passcodeInput");
+          var error = document.getElementById("passcodeError");
+          var val = input ? input.value.trim() : "";
+
+          if (val === ADMIN_PASSCODE) {
+            isUnlocked = true;
+            closeModal("passcodeModal");
+            openConfigModal();
+          } else {
+            if (error) error.classList.add("visible");
+            if (input) {
+              input.select();
+              input.focus();
+            }
+          }
+        }
+      });
+
+      document.addEventListener("keydown", function(e) {
+        if (e.key === "Escape") {
+          closeModal("passcodeModal");
+          closeModal("configModal");
+        }
+      });
+
+      renderGrid();
+    }
+
+    if (document.readyState === "loading") {
+      document.addEventListener("DOMContentLoaded", initApp);
+    } else {
+      initApp();
+    }
+  </script>
+</body>
+</html>
